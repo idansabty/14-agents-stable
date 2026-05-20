@@ -1,0 +1,135 @@
+import {
+  Target,
+  Users,
+  GitBranch,
+  ListChecks,
+  Database,
+  Layout,
+  Plug,
+  Lock,
+  CheckCircle2,
+  AlertTriangle,
+  ShieldCheck,
+  BookOpen,
+  FileText,
+} from "lucide-react";
+
+export const PHASES = [
+  { id: "welcome", num: "01", label: "תיאור הצורך" },
+  { id: "interview", num: "02", label: "ראיון Discovery" },
+  { id: "pipeline", num: "03", label: "צוות הסוכנים" },
+  { id: "document", num: "04", label: "מסמך אפיון" },
+];
+
+/**
+ * 12-agent pipeline (Discovery/Orchestrator runs in the interview phase,
+ * not here). Each agent is specialized + has Definition of Done in its prompt.
+ *
+ * Order matters: later agents can reference earlier outputs.
+ */
+export const AGENT_PIPELINE = [
+  {
+    id: "business",
+    role: "openai",
+    name: "Business Strategy",
+    hebrew: "אסטרטגיה עסקית",
+    desc: "מטרות, KPI, ערך עסקי לכל יכולת",
+    icon: Target,
+  },
+  {
+    id: "stakeholder",
+    role: "claude",
+    name: "Stakeholder Analyst",
+    hebrew: "מנתח בעלי עניין",
+    desc: "תפקידים, צרכים, פעולות, כאבים",
+    icon: Users,
+  },
+  {
+    id: "process",
+    role: "openai",
+    name: "Process Analyst",
+    hebrew: "מנתח תהליכים",
+    desc: "Trigger, Flow, Exceptions, Actors",
+    icon: GitBranch,
+  },
+  {
+    id: "requirements",
+    role: "claude",
+    name: "Requirements Engineer",
+    hebrew: "מהנדס דרישות",
+    desc: "דרישות מדידות עם MoSCoW",
+    icon: ListChecks,
+  },
+  {
+    id: "data",
+    role: "openai",
+    name: "Data Architect",
+    hebrew: "ארכיטקט נתונים",
+    desc: "ישויות, שדות, סוגים, קשרים, סטטוסים",
+    icon: Database,
+  },
+  {
+    id: "ux",
+    role: "claude",
+    name: "UX Specification",
+    hebrew: "מאפיין UX",
+    desc: "מסכים, ולידציות, מצבי שגיאה, navigation",
+    icon: Layout,
+  },
+  {
+    id: "integration",
+    role: "openai",
+    name: "Integration Analyst",
+    hebrew: "מנתח אינטגרציות",
+    desc: "מערכות חיצוניות, נתונים, fallback",
+    icon: Plug,
+  },
+  {
+    id: "security",
+    role: "openai",
+    name: "Security & Permissions",
+    hebrew: "אבטחה והרשאות",
+    desc: "RBAC, נתונים רגישים, audit log",
+    icon: Lock,
+  },
+  {
+    id: "acceptance",
+    role: "claude",
+    name: "Acceptance Criteria",
+    hebrew: "קריטריוני קבלה",
+    desc: "Given/When/Then לכל דרישת Must",
+    icon: CheckCircle2,
+  },
+  {
+    id: "risk",
+    role: "openai",
+    name: "Risk & Edge Cases",
+    hebrew: "סיכונים ומקרי קצה",
+    desc: "מה יכול להשתבש, הסתברות, חומרה",
+    icon: AlertTriangle,
+  },
+  {
+    id: "qa",
+    role: "openai",
+    name: "Specification QA",
+    hebrew: "בקר איכות אפיון",
+    desc: "Checklist קשיח, ציון איכות, ליקויים",
+    icon: ShieldCheck,
+  },
+  {
+    id: "docs",
+    role: "claude",
+    name: "Documentation",
+    hebrew: "עורך מסמך סופי",
+    desc: "איחוד, הסרת כפילויות, פורמט אחיד",
+    icon: BookOpen,
+  },
+  {
+    id: "formatter",
+    role: "claude",
+    name: "Document Formatter",
+    hebrew: "מעצב המסמך",
+    desc: "ליטוש סופי, איחוד טרמינולוגיה, ארגון ב-20 סעיפים",
+    icon: FileText,
+  },
+];
